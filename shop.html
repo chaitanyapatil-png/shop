@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Product List</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        /* General body and layout styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+        #search-bar {
+            padding: 8px;
+            margin-top: 10px;
+            width: 100%px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        /* Navigation Buttons */
+        .nav-btns {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .nav-btns button {
+            padding: 10px 20px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin: 0 10px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .nav-btns button i {
+            margin-right: 8px;
+        }
+
+        .nav-btns button:hover {
+            background-color: #444;
+        }
+
+        /* Section Styling */
+        section {
+            margin: 20px;
+            display: none;
+        }
+
+        section.visible {
+            display: block;
+        }
+        .nav-btns button span {
+            display: none;
+        }
+        
+        .nav-btns button i {
+            font-size: 24px; /* Makes the icon a bit larger for visibility */
+        }
+        
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #333;
+            color: white;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .available {
+            color: green;
+        }
+
+        .not-available {
+            color: red;
+        }
+
+        .quantity-input {
+            width: 60px;
+            padding: 5px;
+        }
+
+        .order-btn {
+            background-color: #FF6347;
+            color: white;
+            padding: 5px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .order-btn:hover {
+            background-color: #218838;
+        }
+
+        .cancel-btn {
+            background-color: #dc3545;
+            color: white;
+            padding: 5px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .cancel-btn:hover {
+            background-color: #c82333;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            /* Remove default table styles for mobile */
+            table {
+                font-size:large;
+                text-align: center;
+                display: block;
+                width: 100%;
+                overflow-x:auto;
+                border-bottom: 20px;
+                border-bottom-color: #e0d649;
+            }
+
+            th, td {
+                padding: 20px;
+                font-size: 14px;
+                width: 130%;
+            }
+            #search-bar {
+                padding: 5px;
+            }
+            .order-btn, .quantity-input {
+                padding: 0px;
+                font-size: 15px;
+            }
+            .order-btn{
+                font-size: 12px;
+            }
+
+            /* Stacked layout: each product row will have the heading in the first column and details in the second */
+            tr {
+                text-align: center;
+                width: 200%;
+                display: block;
+                margin-bottom: 20px;
+                border-bottom-color: black;
+                border: none;
+            }
+
+            th {
+                display: none; /* Hide column headings on small screens */
+            }
+
+            td {
+                display: block;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+                box-sizing: border-box;
+            }
+
+            td:before {
+                /* Create label from data-label (each column header) */
+                content: attr(data-label);
+                font-weight: bold;
+                margin-right: 5px;
+                display: inline-block;
+                width: 60%;
+            }
+
+            td input, td button {
+                width: auto;
+            }
+           /* Stacked layout for small screens */
+            .product-container {
+                flex-direction: row;
+                align-items:stretch;
+                margin-bottom: 20px;
+            }
+
+            .product-name, .quantity, .price {
+                flex:auto;
+                text-align: start;
+                margin-bottom: 10px;
+                border-left-color: #FF6347;
+                text-align: center;
+            }
+
+            
+
+            .product-name {
+                margin-top: 30px;
+                border-top-color: #FF6347;
+
+            }
+
+            #order-list {
+                display: block;
+                width: 40%; 
+                text-align: center; 
+                align-content: center;              
+            }
+            /* Center the table content in the Order Section */
+            #order-section table {
+                text-align: center;
+            }
+
+            #order-section td {
+                text-align: center;
+            }
+
+        }
+
+        /* On extra small screens, reduce font size even further */
+        @media screen and (max-width: 480px) {
+            body {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 6px;
+                font-size: 12px;
+            }
+
+            .quantity-input {
+                width: 50px;
+            }
+
+            .order-btn {
+                padding: 3px 10px;
+            }
+            .nav-btns button {
+                padding: 1% 2%;
+                background-color: #333;
+                color: white;
+                border: none;
+                cursor: pointer;
+                margin: 0 10px;
+                border-radius: 4px;
+                display: flex;
+                align-items: center;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Our Shop!</h1>
+        <!-- Search Bar -->
+        <input type="text" id="search-bar" placeholder="Search products..." onkeyup="searchProducts()" />
+    </header>
+    
+<!-- Navigation Buttons -->
+<div class="nav-btns">
+    <button onclick="showSection('products')">
+        <i class="fas fa-shopping-cart"></i><span>Products</span>
+    </button>
+    <button onclick="showSection('tools')">
+        <i class="fas fa-wrench"></i><span>Tools</span>
+    </button>
+    <button onclick="showSection('orders')">
+        <i class="fas fa-list-alt"></i><span>Orders</span>
+    </button>
+    <button onclick="showSection('profile')">
+        <i class="fas fa-user"></i><span>Profile</span>
+    </button>
+</div>
+
+
+<!-- Products Section -->
+<section id="products-section" class="visible">
+    <h2>Product List</h2>
+    <table id="product-table">
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Old Price</th>
+                <th>New Price</th>
+                <th>Availability</th>
+                <th>Quantity</th>
+                <th>Order</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr id="product-1">
+                <td>1</td>
+                <td>Apple</td>
+                <td>Fruits</td>
+                <td><span class="old-price">$1.50</span></td>
+                <td>$1.40</td>
+                <td><span class="not-available">Not Available</span></td>
+                <td><input type="number" id="quantity-1" class="quantity-input" value="1" min="1"></td>
+                <td><button class="order-btn" onclick="orderProduct(1)">Order</button></td>
+            </tr>
+            <tr id="product-2">
+                <td>2</td>
+                <td>Banana</td>
+                <td>Fruits</td>
+                <td><span class="old-price">$1.20</span></td>
+                <td>$1.10</td>
+                <td><span class="available">Available</span></td>
+                <td><input type="number" id="quantity-2" class="quantity-input" value="1" min="1"></td>
+                <td><button class="order-btn" onclick="orderProduct(2)">Order</button></td>
+            </tr>
+            <tr id="product-3">
+                <td>3</td>
+                <td>Watermelon</td>
+                <td>Fruits</td>
+                <td><span class="old-price">$3.20</span></td>
+                <td>$2.15</td>
+                <td><span class="available">Available</span></td>
+                <td><input type="number" id="quantity-3" class="quantity-input" value="1" min="1"></td>
+                <td><button class="order-btn" onclick="orderProduct(3)">Order</button></td>
+            </tr>
+            <tr id="product-4">
+                <td>4</td>
+                <td>Banana</td>
+                <td>Fruits</td>
+                <td><span class="old-price">$1.20</span></td>
+                <td>$1.10</td>
+                <td><span class="available">Available</span></td>
+                <td><input type="number" id="quantity-4" class="quantity-input" value="1" min="1"></td>
+                <td><button class="order-btn" onclick="orderProduct(4)">Order</button></td>
+            </tr>
+            <tr id="product-5">
+                <td>5</td>
+                <td>Banana</td>
+                <td>Fruits</td>
+                <td><span class="old-price">$1.20</span></td>
+                <td>$1.10</td>
+                <td><span class="available">Available</span></td>
+                <td><input type="number" id="quantity-5" class="quantity-input" value="1" min="1"></td>
+                <td><button class="order-btn" onclick="orderProduct(5)">Order</button></td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- Tools Section -->
+<section id="tools-section">
+    <h2>Tools Section</h2>
+    <p>Coming soon...</p>
+</section>
+
+<!-- Orders Section -->
+<section id="orders-section">
+    <h2>Your Orders</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Cancel</th>
+            </tr>
+        </thead>
+        <tbody id="order-list">
+            <!-- Dynamic order rows will be inserted here -->
+        </tbody>
+    </table>
+</section>
+
+<!-- Profile Section -->
+<section id="profile-section">
+    <h2>Contact</h2>
+    <table>
+        <tr>
+            <td>Username:</td>
+            <td>JohnDoe</td>
+        </tr>
+        <tr>
+            <td>Email:</td>
+            <td>johndoe@example.com</td>
+        </tr>
+        <tr>
+            <td>Location:</td>
+            <td>New York</td>
+        </tr>
+    </table>
+</section>
+
+<script>
+    // Array to store orders
+    let orders = [];
+
+    // Function to show the selected section
+    function showSection(section) {
+        // Hide all sections
+        const sections = ['products', 'tools', 'orders', 'profile'];
+        sections.forEach(sec => {
+            document.getElementById(`${sec}-section`).classList.remove('visible');
+        });
+
+        // Show the clicked section
+        document.getElementById(`${section}-section`).classList.add('visible');
+    }
+
+    // Default section visible is "products"
+    showSection('products');
+
+    // Function to order a product
+    function orderProduct(productId) {
+        const quantityInput = document.getElementById(`quantity-${productId}`);
+        const quantity = quantityInput.value;
+        const productName = document.querySelector(`#product-${productId} td:nth-child(2)`).textContent;
+        const productPrice = document.querySelector(`#product-${productId} td:nth-child(5)`).textContent;
+
+        orders.push({ productName, quantity, productPrice });
+        updateOrderSection();
+    }
+
+    // Function to update the orders section
+    function updateOrderSection() {
+        const orderList = document.getElementById('order-list');
+        orderList.innerHTML = '';
+        orders.forEach((order, index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${order.productName}</td>
+                <td>${order.quantity}</td>
+                <td>${order.productPrice}</td>
+                <td><button class="cancel-btn" onclick="cancelOrder(${index})">Cancel</button></td>
+            `;
+            orderList.appendChild(row);
+        });
+        document.getElementById('orders-section').classList.add('visible');
+    }
+
+    // Function to cancel an order
+    function cancelOrder(index) {
+        orders.splice(index, 1);
+        updateOrderSection();
+    }
+
+    function searchProducts() {
+        // Get the search term
+        const searchTerm = document.getElementById('search-bar').value.toLowerCase();
+        
+        // Get all product rows
+        const productRows = document.querySelectorAll('#product-table tbody tr');
+        
+        // Loop through the product rows and hide those that don't match the search term
+        productRows.forEach(row => {
+            const productName = row.cells[1].textContent.toLowerCase(); // Product name is in the second column
+            
+            if (productName.includes(searchTerm)) {
+                row.style.display = ''; // Show the row if it matches
+            } else {
+                row.style.display = 'none'; // Hide the row if it doesn't match
+            }
+        });
+    }
+    
+</script>
+
+</body>
+</html>
